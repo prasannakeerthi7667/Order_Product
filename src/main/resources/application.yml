@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: simpleWebApp 
+  datasource:
+    url: jdbc:sqlserver://localhost:1441;databaseName=${database-name};encrypt=true;trustServerCertificate=true;
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    username: SA
+    password: Prasanna@123 
+  jpa:
+    hibernate:
+      dialect: org.hibernate.dialect.SQLServerDialect
+      ddl-auto: none
+    show-sql: false
+  profiles:
+    active: dev
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  application:
+    version: 1.0.0
+  jpa:
+    show-sql: true
+database-name: ecart_dev
+
+
+---
+spring:
+  config:
+    activate:
+      on-profile: test
+  application:
+    version: 1.0.1
+database-name: ecart_test
+  
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  application:
+    version: 1.0.2
+database-name: ecart_prod
